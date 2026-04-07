@@ -11,7 +11,7 @@ Person::Person(string playerName, int playerAge, int playerDay){
     day = playerDay;
     count++;
     notes = nullptr;
-    cout<<"Создан персонаж: ";
+    cout<<"Создан персонаж"<<endl;
 };
 
 Person::Person(string playerName, int playerAge, char*playerNotes, int playerDay){
@@ -22,7 +22,7 @@ Person::Person(string playerName, int playerAge, char*playerNotes, int playerDay
     age = playerAge;
     day = playerDay;
     count++;
-    cout<<"Создан персонаж: ";
+    cout<<"Создан персонаж"<<endl;
 };
 
 Person::Person(const Person& playerPerson)
@@ -36,7 +36,7 @@ Person::Person(const Person& playerPerson)
         strcpy(notes, playerPerson.notes);
     }
     count++;
-    cout<<"Создана копия персонажа: ";
+    cout<<"Создана копия персонажа"<<endl;
 }
 
 Person::~Person()
@@ -51,7 +51,7 @@ void Person::describe(bool isGen)
     try{
         if (isGen)
         {
-            cout<<"Your name: "<<name<<endl<<"Your age: "<<age<<endl<<"Current day: "<<day<<endl<<"General persons: "<<count<<endl;
+            cout<<"Name: "<<name<<endl<<"Age: "<<age<<endl<<"Current day: "<<day<<endl<<"General persons: "<<count<<endl<<"Notes: "<<notes<<endl;
         }
         else throw invalid_argument("Invalid arg");
     }

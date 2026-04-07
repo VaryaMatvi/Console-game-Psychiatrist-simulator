@@ -16,7 +16,7 @@ public:
     Person(string, int, char*, int day=0);
     Person(const Person&);
     virtual ~Person();
-    //virtual void describe() = 0;
+    virtual void describe() = 0;
     void describe(bool); //general info, throws exception
     static int getCount();
 
