@@ -1,5 +1,3 @@
-#pragma once 
-
 #include "libs.h"
 #include "person.h"
 #include "patient.h"
