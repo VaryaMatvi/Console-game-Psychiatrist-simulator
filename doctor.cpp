@@ -1,5 +1,4 @@
 #include "libs.h"
-#include "person.h"
 #include "doctor.h"
 
 using namespace std;
@@ -19,4 +18,16 @@ Doctor::~Doctor(){};
 void Doctor::describe(){
     Person::describe(true);
     cout<<"Experience: "<<experience<<endl<<"Reputation: "<<reputation<<endl;
+}
+
+int Doctor::changeExperience(int exp)
+{
+    experience += exp;
+    return experience;
+}
+
+int Doctor::changeReputation(int rep)
+{
+    reputation += rep;
+    return reputation;
 }

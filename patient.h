@@ -4,12 +4,15 @@
 #include "person.h"
 #include "symptoms.h"
 
+#define KTRUST 10
+
 using namespace std;
 
 class Doctor;
 
 class Patient: public Person{
     unsigned char illness;
+    unsigned char openedSymptoms = SYMPTOMSNONE;
     int trust;
     int closed=0;
 public:
@@ -17,5 +20,9 @@ public:
     Patient(string name, int age, char* notes, unsigned char illBitMask, int startTrust, int day=0);
     ~Patient();
     void describe();
-    void setDiagnosis(unsigned char); //will throw exception
+    int getTrust() {return trust;}
+    int changeTrust(int delta); //returns cur trust
+    unsigned char getSymptom(unsigned char bitmask);
+    unsigned char getIllness();
+    void discharge();
 };

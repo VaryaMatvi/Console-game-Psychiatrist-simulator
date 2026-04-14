@@ -3,6 +3,9 @@
 #include "libs.h"
 #include "person.h"
 
+#define DIAGNOSISREP 10
+#define DIAGNOSISEXP 10
+
 using namespace std;
 
 class Doctor: public Person{
@@ -13,4 +16,6 @@ public:
     Doctor(string name, int age, char* notes, int startExp, int startRep, int day=0);
     ~Doctor();
     void describe();
+    int changeExperience(int exp);
+    int changeReputation(int rep);
 };

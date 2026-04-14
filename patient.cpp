@@ -1,10 +1,7 @@
 #include "libs.h"
-#include "person.h"
 #include "patient.h"
 
 using namespace std;
-
-#define KTRUST 10
 
 Patient::Patient(string name, int age, unsigned char illBitMask, int trustStart, int day): Person(name, age, day){
     illness = illBitMask;
@@ -23,17 +20,23 @@ void Patient::describe(){
     cout<<"Trust level: "<<trust<<endl;
 }
 
-//to do: add doctors -rep
-void Patient::setDiagnosis(unsigned char suposedIllness)
+int Patient::changeTrust(int delta)
 {
-    try{
-        if (suposedIllness != illness) throw 1;
-        cout<<"Set diagnosis is right!"<<endl;
-        closed = 1;
-    }
-    catch (int x)
-    {
-        cout<<"Set diagnosis is wrong!"<<endl;
-        trust -= KTRUST;
-    }
+    trust += delta;
+    return trust;
+}
+
+unsigned char Patient::getSymptom(unsigned char bitmask)
+{
+    return illness&bitmask;
+}
+
+unsigned char Patient::getIllness()
+{
+    return illness;
+}
+
+void Patient::discharge()
+{
+    closed = 1;
 }
