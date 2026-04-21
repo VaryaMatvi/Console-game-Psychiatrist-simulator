@@ -19,7 +19,7 @@ public:
     Patient(string name, int age, unsigned char illBitMask, int startTrust, int day=0);
     Patient(string name, int age, char* notes, unsigned char illBitMask, int startTrust, int day=0);
     ~Patient();
-    void describe();
+    void describe() const;
     int getTrust() {return trust;}
     int changeTrust(int delta); //returns cur trust
     unsigned char getSymptom(unsigned char bitmask);

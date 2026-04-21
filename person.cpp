@@ -41,26 +41,40 @@ Person::Person(const Person& playerPerson)
 
 Person::~Person()
 {
-    delete []notes;
+    if (notes != nullptr) delete []notes;
     count--;
 }
 
 //prints general information
-void Person::describe(bool isGen)
+void Person::describe(bool isGen) const
 {
     try{
         if (isGen)
         {
-            cout<<"Name: "<<name<<endl<<"Age: "<<age<<endl<<"Current day: "<<day<<endl<<"General persons: "<<count<<endl<<"Notes: "<<notes<<endl;
+            if (notes != nullptr)
+                cout<<"Name: "<<name<<endl<<"Age: "<<age<<endl<<"Day: "<<day<<endl<<"General persons: "<<count<<endl<<"Notes: "<<notes<<endl;
+            else
+                cout<<"Name: "<<name<<endl<<"Age: "<<age<<endl<<"Day: "<<day<<endl<<"General persons: "<<count<<endl;
         }
         else throw invalid_argument("Invalid arg");
     }
     catch (invalid_argument){cout<<"Don't input zero arg"<<endl;}
+    return;
 };
 
 int Person::getCount()
 {
     return count;
+}
+
+string Person::getName() const
+{
+    return name;
+}
+
+int Person::getDay()
+{
+    return day;
 }
 
 //day++

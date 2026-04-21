@@ -11,11 +11,12 @@ using namespace std;
 class Doctor: public Person{
     int experience;
     int reputation;
+    int day;
 public:
     Doctor(string name, int age, int startExp, int startRep, int day=0);
     Doctor(string name, int age, char* notes, int startExp, int startRep, int day=0);
     ~Doctor();
-    void describe();
+    void describe() const;
     int changeExperience(int exp);
     int changeReputation(int rep);
 };

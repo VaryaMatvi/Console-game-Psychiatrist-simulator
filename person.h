@@ -16,11 +16,11 @@ public:
     Person(string, int, char*, int day=0);
     Person(const Person&);
     virtual ~Person();
-    virtual void describe() = 0;
-    void describe(bool); //general info, throws exception
+    virtual void describe() const = 0;
+    void describe(bool) const; //general info, throws exception
     static int getCount();
-
+    string getName() const;  
+    int getDay();
     int operator ++ (); //++day
     int operator ++ (int); //day++
-    
 };

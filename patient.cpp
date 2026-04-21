@@ -15,9 +15,10 @@ Patient::Patient(string name, int age, char* notes, unsigned char illBitMask, in
 
 Patient::~Patient(){};
 
-void Patient::describe(){
+void Patient::describe() const{
     Person::describe(true);
     cout<<"Trust level: "<<trust<<endl;
+    cout<<"Is discharged? "<<(bool) closed<<endl;
 }
 
 int Patient::changeTrust(int delta)
@@ -40,3 +41,4 @@ void Patient::discharge()
 {
     closed = 1;
 }
+
