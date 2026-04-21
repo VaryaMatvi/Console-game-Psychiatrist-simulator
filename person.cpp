@@ -77,14 +77,14 @@ int Person::getDay()
     return day;
 }
 
-//day++
+//++day
 int Person::operator ++()
 {
-    return day++;
+    return ++day;
 }
 
-//++day
+//day++
 int Person::operator ++(int a)
 {
-    return ++day;
+    return day++;
 }

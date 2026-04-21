@@ -96,7 +96,7 @@ int main()
             cin>>n;
             n--;
 
-            cout<<"Choosed patient: "<<patients[n].getName()<<endl<<"Trust level: "<<patients[n].getTrust()<<endl;
+            cout<<patients[n];
             
 
             Session session(userDoc, patients[n]);
