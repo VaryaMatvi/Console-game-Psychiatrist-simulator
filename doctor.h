@@ -13,8 +13,8 @@ class Doctor: public Person{
     int reputation;
     int day;
 public:
-    Doctor(string name, int age, int startExp, int startRep, int day=0);
-    Doctor(string name, int age, char* notes, int startExp, int startRep, int day=0);
+    Doctor(string name, int age, int startExp=0, int startRep=0, int day=0);
+    Doctor(string name, int age, char* notes, int startExp=0, int startRep=0, int day=0);
     ~Doctor();
     void describe() const;
     int changeExperience(int exp);

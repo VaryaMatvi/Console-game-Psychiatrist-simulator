@@ -42,3 +42,14 @@ void Patient::discharge()
     closed = 1;
 }
 
+//prints name and trust
+ostream& operator<< (ostream& out, const Patient &p)
+{
+    cout<<"Choosed patient: "<<p.getName()<<endl<<"Trust level: "<<p.getTrust()<<endl;
+    return out;
+}
+
+int Patient::operator+(const Patient &p) const
+{
+    return (trust + p.getTrust()) / 2;
+}
